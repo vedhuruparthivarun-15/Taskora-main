@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | Taskora</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/profile.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body class="taskora-dashboard">
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">Taskora<span>.</span></div>
+
+        <div class="sidebar-menu">
+
+            <p class="sidebar-heading">WORKSPACE</p>
+
+            <nav class="sidebar-nav">
+                <a href="../dashboard/dashboard.html">
+                    <span class="nav-icon">▦</span> Dashboard
+                </a>
+
+                <a href="../dashboard/projects.html">
+                    <span class="nav-icon">▣</span> Projects
+                </a>
+
+                <a href="../dashboard/tasks.html">
+                    <span class="nav-icon">✓</span> My Tasks
+                </a>
+
+                <a href="../dashboard/calendar.html">
+                    <span class="nav-icon">▦</span> Calendar
+                </a>
+
+                <a href="../dashboard/analytics.html">
+                    <span class="nav-icon">▥</span> Analytics
+                </a>
+            </nav>
+
+            <p class="sidebar-heading account-heading">ACCOUNT</p>
+
+            <nav class="sidebar-nav">
+                <a href="profile.html" class="active">
+                    <span class="nav-icon">♙</span> My Profile
+                </a>
+
+                <a href="#" id="logout">
+                    <span class="nav-icon">↪</span> Logout
+                </a>
+            </nav>
+
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-user">
+                <div class="user-avatar">T</div>
+                <div>
+                    <strong id="sidebarUserName">Taskora User</strong>
+                    <small>Workspace Member</small>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+            <div>
+                <h1>My Profile</h1>
+                <p>Manage your personal account information.</p>
+            </div>
+        </header>
+
+        <!-- PROFILE CARD -->
+        <section class="profile-card">
+
+            <div class="profile-header">
+
+                <div class="profile-avatar" id="profileAvatar">U</div>
+
+                <div class="profile-heading-info">
+                    <h2 id="displayName">User Name</h2>
+                    <p id="displayEmail">user@example.com</p>
+                    <span class="profile-badge">Taskora Member</span>
+                </div>
+
+            </div>
+
+            <div class="profile-divider"></div>
+
+            <div class="profile-section-heading">
+                <h2>Personal Information</h2>
+                <p>Update your account details below.</p>
+            </div>
+
+            <form id="profileForm" class="profile-form">
+
+                <div class="profile-form-group">
+                    <label for="profileName">Full Name</label>
+                    <input
+                        type="text"
+                        id="profileName"
+                        placeholder="Enter your full name"
+                        required
+                    >
+                </div>
+
+                <div class="profile-form-group">
+                    <label for="profileEmail">Email Address</label>
+                    <input
+                        type="email"
+                        id="profileEmail"
+                        placeholder="Your email address"
+                        disabled
+                    >
+                    <small>Your registered email address cannot be changed here.</small>
+                </div>
+
+                <div class="profile-form-actions">
+                    <button type="submit" class="primary-btn">
+                        Save Changes
+                    </button>
+                </div>
+
+                <p id="profileMessage" class="profile-message"></p>
+
+            </form>
+
+        </section>
+
+        <!-- ACCOUNT INFORMATION -->
+        <section class="profile-card account-card">
+
+            <div class="profile-section-heading">
+                <h2>Account Information</h2>
+                <p>Details about your Taskora account.</p>
+            </div>
+
+            <div class="account-info">
+
+                <div class="account-info-item">
+                    <span class="account-info-icon">♙</span>
+                    <div>
+                        <strong>Account Type</strong>
+                        <p>Taskora User</p>
+                    </div>
+                </div>
+
+                <div class="account-info-item">
+                    <span class="account-info-icon">▦</span>
+                    <div>
+                        <strong>Platform</strong>
+                        <p>Taskora Workspace</p>
+                    </div>
+                </div>
+
+                <div class="account-info-item">
+                    <span class="account-info-icon">✓</span>
+                    <div>
+                        <strong>Account Status</strong>
+                        <p class="account-active">Active</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer class="dashboard-footer">
+            <p>© 2026 Taskora. All rights reserved.</p>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="../js/api.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/profile.js"></script>
+
+</body>
+</html>

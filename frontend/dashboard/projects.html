@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Projects | Taskora</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/projects.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body class="taskora-dashboard">
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">Taskora<span>.</span></div>
+
+        <div class="sidebar-menu">
+
+            <p class="sidebar-heading">WORKSPACE</p>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html">
+                    <span class="nav-icon">▦</span> Dashboard
+                </a>
+
+                <a href="projects.html" class="active">
+                    <span class="nav-icon">▣</span> Projects
+                </a>
+
+                <a href="tasks.html">
+                    <span class="nav-icon">✓</span> My Tasks
+                </a>
+
+                <a href="calendar.html">
+                    <span class="nav-icon">▦</span> Calendar
+                </a>
+
+                <a href="analytics.html">
+                    <span class="nav-icon">▥</span> Analytics
+                </a>
+            </nav>
+
+            <p class="sidebar-heading account-heading">ACCOUNT</p>
+
+            <nav class="sidebar-nav">
+                <a href="../profile/profile.html">
+                    <span class="nav-icon">♙</span> My Profile
+                </a>
+
+                <a href="#" id="logout">
+                    <span class="nav-icon">↪</span> Logout
+                </a>
+            </nav>
+
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-user">
+                <div class="user-avatar">T</div>
+                <div>
+                    <strong id="sidebarUserName">Taskora User</strong>
+                    <small>Workspace Member</small>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-main">
+
+        <!-- HEADER -->
+        <header class="dashboard-header">
+
+            <div>
+                <h1>Projects</h1>
+                <p>Create, organize and manage all your projects.</p>
+            </div>
+
+            <a href="#createProject" class="primary-btn">+ New Project</a>
+
+        </header>
+
+
+        <!-- PROJECT STATISTICS -->
+        <section class="project-stats">
+
+            <div class="project-stat-card">
+                <span>Total Projects</span>
+                <h2 id="projectCount">0</h2>
+            </div>
+
+            <div class="project-stat-card">
+                <span>Active Projects</span>
+                <h2 id="activeProjectCount">0</h2>
+            </div>
+
+            <div class="project-stat-card">
+                <span>Completed Projects</span>
+                <h2 id="completedProjectCount">0</h2>
+            </div>
+
+        </section>
+
+
+        <!-- CREATE PROJECT -->
+        <section class="project-form-panel" id="createProject">
+
+            <div class="project-section-heading">
+                <div>
+                    <h2>Create New Project</h2>
+                    <p>Add a new project to your workspace.</p>
+                </div>
+            </div>
+
+            <form id="projectForm" class="project-form">
+
+                <div class="form-group">
+                    <label for="projectName">Project Name *</label>
+                    <input
+                        type="text"
+                        id="projectName"
+                        placeholder="Enter project name"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="projectDescription">Project Description</label>
+                    <textarea
+                        id="projectDescription"
+                        rows="4"
+                        placeholder="Describe your project..."
+                    ></textarea>
+                </div>
+
+                <div class="project-form-actions">
+                    <button type="submit" class="primary-btn">
+                        + Create Project
+                    </button>
+                </div>
+
+                <p id="projectMessage" class="project-message"></p>
+
+            </form>
+
+        </section>
+
+
+        <!-- MY PROJECTS -->
+        <section class="projects-list-section">
+
+            <div class="project-section-heading">
+                <div>
+                    <h2>My Projects</h2>
+                    <p>All your projects in one place.</p>
+                </div>
+
+                <input
+                    type="search"
+                    id="projectSearch"
+                    class="project-search-input"
+                    placeholder="Search projects..."
+                >
+            </div>
+
+            <div id="projectList" class="projects-grid">
+                <p>Loading projects...</p>
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="dashboard-footer">
+            <p>© 2026 Taskora. All rights reserved.</p>
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+<script src="../js/api.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/projects.js"></script>
+
+</body>
+</html>

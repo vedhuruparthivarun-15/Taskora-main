@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Calendar | Taskora</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/calendar.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body class="taskora-dashboard">
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">Taskora<span>.</span></div>
+
+        <div class="sidebar-menu">
+
+            <p class="sidebar-heading">WORKSPACE</p>
+
+            <nav class="sidebar-nav">
+
+                <a href="dashboard.html">
+                    <span class="nav-icon">▦</span> Dashboard
+                </a>
+
+                <a href="projects.html">
+                    <span class="nav-icon">▣</span> Projects
+                </a>
+
+                <a href="tasks.html">
+                    <span class="nav-icon">✓</span> My Tasks
+                </a>
+
+                <a href="calendar.html" class="active">
+                    <span class="nav-icon">▦</span> Calendar
+                </a>
+
+                <a href="analytics.html">
+                    <span class="nav-icon">▥</span> Analytics
+                </a>
+
+            </nav>
+
+            <p class="sidebar-heading account-heading">ACCOUNT</p>
+
+            <nav class="sidebar-nav">
+
+                <a href="../profile/profile.html">
+                    <span class="nav-icon">♙</span> My Profile
+                </a>
+
+                <a href="#" id="logout">
+                    <span class="nav-icon">↪</span> Logout
+                </a>
+
+            </nav>
+
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-user">
+                <div class="user-avatar">T</div>
+                <div>
+                    <strong id="sidebarUserName">Taskora User</strong>
+                    <small>Workspace Member</small>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-main">
+
+        <!-- HEADER -->
+        <header class="dashboard-header">
+
+            <div>
+                <h1>Task Calendar</h1>
+                <p>Plan your schedule and keep track of deadlines.</p>
+            </div>
+
+            <a href="tasks.html" class="primary-btn">+ Add New Task</a>
+
+        </header>
+
+
+        <!-- CALENDAR STATISTICS -->
+        <section class="calendar-stats">
+
+            <div class="calendar-stat-card">
+                <span>Upcoming Tasks</span>
+                <h2 id="upcomingTaskCount">0</h2>
+            </div>
+
+            <div class="calendar-stat-card">
+                <span>Due Today</span>
+                <h2 id="todayTaskCount">0</h2>
+            </div>
+
+            <div class="calendar-stat-card">
+                <span>Overdue Tasks</span>
+                <h2 id="overdueTaskCount">0</h2>
+            </div>
+
+        </section>
+
+
+        <!-- CALENDAR -->
+        <section class="calendar-panel">
+
+            <div class="calendar-header">
+
+                <div>
+                    <h2 id="calendarMonthYear">Task Schedule</h2>
+                    <p>View your tasks by date.</p>
+                </div>
+
+                <div class="calendar-controls">
+                    <button type="button" id="prevMonth" aria-label="Previous month">‹</button>
+                    <button type="button" id="todayBtn">Today</button>
+                    <button type="button" id="nextMonth" aria-label="Next month">›</button>
+                </div>
+
+            </div>
+
+            <div class="calendar-grid">
+
+                <div class="calendar-weekday">Sun</div>
+                <div class="calendar-weekday">Mon</div>
+                <div class="calendar-weekday">Tue</div>
+                <div class="calendar-weekday">Wed</div>
+                <div class="calendar-weekday">Thu</div>
+                <div class="calendar-weekday">Fri</div>
+                <div class="calendar-weekday">Sat</div>
+
+            </div>
+
+            <div id="calendarDays" class="calendar-days">
+                Loading calendar...
+            </div>
+
+        </section>
+
+
+        <!-- UPCOMING TASKS -->
+        <section class="calendar-tasks-panel">
+
+            <div class="calendar-section-heading">
+                <div>
+                    <h2>Upcoming Tasks</h2>
+                    <p>Stay prepared for your deadlines.</p>
+                </div>
+
+                <a href="tasks.html">View All →</a>
+            </div>
+
+            <div id="calendarTasks">
+                Loading upcoming tasks...
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="dashboard-footer">
+            <p>© 2026 Taskora. All rights reserved.</p>
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+<script src="../js/api.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/calendar.js"></script>
+
+</body>
+</html>

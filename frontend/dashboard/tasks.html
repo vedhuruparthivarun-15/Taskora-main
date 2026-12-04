@@ -1,0 +1,255 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Tasks | Taskora</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/tasks.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body class="taskora-dashboard">
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">Taskora<span>.</span></div>
+
+        <div class="sidebar-menu">
+
+            <p class="sidebar-heading">WORKSPACE</p>
+
+            <nav class="sidebar-nav">
+
+                <a href="dashboard.html">
+                    <span class="nav-icon">▦</span> Dashboard
+                </a>
+
+                <a href="projects.html">
+                    <span class="nav-icon">▣</span> Projects
+                </a>
+
+                <a href="tasks.html" class="active">
+                    <span class="nav-icon">✓</span> My Tasks
+                </a>
+
+                <a href="calendar.html">
+                    <span class="nav-icon">▦</span> Calendar
+                </a>
+
+                <a href="analytics.html">
+                    <span class="nav-icon">▥</span> Analytics
+                </a>
+
+            </nav>
+
+            <p class="sidebar-heading account-heading">ACCOUNT</p>
+
+            <nav class="sidebar-nav">
+
+                <a href="../profile/profile.html">
+                    <span class="nav-icon">♙</span> My Profile
+                </a>
+
+                <a href="#" id="logout">
+                    <span class="nav-icon">↪</span> Logout
+                </a>
+
+            </nav>
+
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-user">
+                <div class="user-avatar">T</div>
+                <div>
+                    <strong id="sidebarUserName">Taskora User</strong>
+                    <small>Workspace Member</small>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-main">
+
+        <!-- HEADER -->
+        <header class="dashboard-header">
+
+            <div>
+                <h1>My Tasks</h1>
+                <p>Create, organize and track your daily tasks.</p>
+            </div>
+
+            <a href="#createTask" class="primary-btn">+ Add New Task</a>
+
+        </header>
+
+
+        <!-- TASK STATISTICS -->
+        <section class="task-stats">
+
+            <div class="task-stat-card">
+                <span>Total Tasks</span>
+                <h2 id="totalTaskCount">0</h2>
+            </div>
+
+            <div class="task-stat-card">
+                <span>Pending Tasks</span>
+                <h2 id="pendingTaskCount">0</h2>
+            </div>
+
+            <div class="task-stat-card">
+                <span>In Progress</span>
+                <h2 id="progressTaskCount">0</h2>
+            </div>
+
+            <div class="task-stat-card">
+                <span>Completed Tasks</span>
+                <h2 id="completedTaskCount">0</h2>
+            </div>
+
+        </section>
+
+
+        <!-- CREATE TASK -->
+        <section class="task-form-container" id="createTask">
+
+            <div class="task-section-heading">
+                <div>
+                    <h2>Create New Task</h2>
+                    <p>Add a task and assign it to a project.</p>
+                </div>
+            </div>
+
+            <form id="taskForm" class="task-form">
+
+                <div class="form-group">
+                    <label for="taskTitle">Task Title *</label>
+                    <input
+                        type="text"
+                        id="taskTitle"
+                        placeholder="Enter task title"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="taskProject">Select Project *</label>
+                    <select id="taskProject" required>
+                        <option value="">Select Project</option>
+                    </select>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="taskDescription">Description</label>
+                    <textarea
+                        id="taskDescription"
+                        rows="3"
+                        placeholder="Enter task details..."
+                    ></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="taskDueDate">Due Date</label>
+                    <input type="date" id="taskDueDate">
+                </div>
+
+                <div class="form-group">
+                    <label for="taskStatus">Task Status</label>
+                    <select id="taskStatus">
+                        <option value="Pending">Pending</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                </div>
+
+                <div class="form-group full-width">
+                    <button type="submit" class="primary-btn">
+                        + Create Task
+                    </button>
+                </div>
+
+                <p id="taskMessage" class="task-message"></p>
+
+            </form>
+
+        </section>
+
+
+        <!-- ALL TASKS -->
+        <section class="task-list-section">
+
+            <div class="task-section-heading">
+                <div>
+                    <h2>All Tasks</h2>
+                    <p>View and manage all your tasks.</p>
+                </div>
+            </div>
+
+            <!-- SEARCH AND FILTERS -->
+            <div class="task-toolbar">
+
+                <div class="task-search">
+                    <input
+                        type="search"
+                        id="taskSearch"
+                        placeholder="Search tasks..."
+                    >
+                </div>
+
+                <div class="task-filters">
+
+                    <select id="taskStatusFilter">
+                        <option value="">All Statuses</option>
+                        <option value="Pending">Pending</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+
+                    <select id="taskProjectFilter">
+                        <option value="">All Projects</option>
+                    </select>
+
+                </div>
+
+            </div>
+
+            <!-- TASK LIST -->
+            <div class="task-table-container">
+
+                <div id="taskList">
+                    <p class="task-loading">Loading tasks...</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="dashboard-footer">
+            <p>© 2026 Taskora. All rights reserved.</p>
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+<script src="../js/api.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/tasks.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | Taskora</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body class="taskora-dashboard">
+
+<div class="dashboard-layout">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+            Taskora<span>.</span>
+        </div>
+
+        <div class="sidebar-menu">
+
+            <p class="sidebar-heading">WORKSPACE</p>
+
+            <nav class="sidebar-nav">
+
+                <a href="dashboard.html" class="active">
+                    <span class="nav-icon">▦</span>
+                    Dashboard
+                </a>
+
+                <a href="projects.html">
+                    <span class="nav-icon">▣</span>
+                    Projects
+                </a>
+
+                <a href="tasks.html">
+                    <span class="nav-icon">✓</span>
+                    My Tasks
+                </a>
+
+                <a href="calendar.html">
+                    <span class="nav-icon">▦</span>
+                    Calendar
+                </a>
+
+                <a href="analytics.html">
+                    <span class="nav-icon">▥</span>
+                    Analytics
+                </a>
+
+            </nav>
+
+            <p class="sidebar-heading account-heading">ACCOUNT</p>
+
+            <nav class="sidebar-nav">
+
+                <a href="../profile/profile.html">
+                    <span class="nav-icon">♙</span>
+                    My Profile
+                </a>
+
+                <a href="#" id="logout">
+                    <span class="nav-icon">↪</span>
+                    Logout
+                </a>
+
+            </nav>
+
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-user">
+                <div class="user-avatar">T</div>
+                <div>
+                    <strong id="sidebarUserName">Taskora User</strong>
+                    <small>Workspace Member</small>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-main">
+
+        <!-- TOP HEADER -->
+        <header class="dashboard-header">
+
+            <div>
+                <h1>Dashboard</h1>
+                <p>
+                    Welcome back,
+                    <strong id="userName">User</strong>!
+                    Here's your workspace overview.
+                </p>
+            </div>
+
+            <div class="header-actions">
+                <a href="projects.html" class="primary-btn">
+                    + New Project
+                </a>
+            </div>
+
+        </header>
+
+
+        <!-- STATISTICS -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon purple">▣</div>
+                <div>
+                    <p>Total Projects</p>
+                    <h2 id="totalProjects">0</h2>
+                    <small>Your active projects</small>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon blue">✓</div>
+                <div>
+                    <p>Total Tasks</p>
+                    <h2 id="totalTasks">0</h2>
+                    <small>All your tasks</small>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">✔</div>
+                <div>
+                    <p>Completed Tasks</p>
+                    <h2 id="completedTasks">0</h2>
+                    <small>Successfully completed</small>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">◷</div>
+                <div>
+                    <p>Pending Tasks</p>
+                    <h2 id="pendingTasks">0</h2>
+                    <small>Tasks to be completed</small>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- DASHBOARD CONTENT -->
+        <section class="dashboard-grid">
+
+            <!-- RECENT TASKS -->
+            <div class="dashboard-panel recent-tasks-panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h2>Recent Tasks</h2>
+                        <p>Keep track of your latest activities.</p>
+                    </div>
+
+                    <a href="tasks.html">View All →</a>
+                </div>
+
+                <div id="recentTasks" class="recent-tasks">
+                    <p>Loading tasks...</p>
+                </div>
+
+            </div>
+
+
+            <!-- QUICK ACTIONS -->
+            <div class="dashboard-panel quick-actions-panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h2>Quick Actions</h2>
+                        <p>Get things done faster.</p>
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+
+                    <a href="projects.html">
+                        <span>＋</span>
+                        <div>
+                            <strong>Create Project</strong>
+                            <small>Start a new project</small>
+                        </div>
+                    </a>
+
+                    <a href="tasks.html">
+                        <span>✓</span>
+                        <div>
+                            <strong>Add Task</strong>
+                            <small>Create a new task</small>
+                        </div>
+                    </a>
+
+                    <a href="calendar.html">
+                        <span>▦</span>
+                        <div>
+                            <strong>View Calendar</strong>
+                            <small>Check your schedule</small>
+                        </div>
+                    </a>
+
+                    <a href="analytics.html">
+                        <span>▥</span>
+                        <div>
+                            <strong>View Analytics</strong>
+                            <small>Track your productivity</small>
+                        </div>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="dashboard-footer">
+            <p>© 2026 Taskora. All rights reserved.</p>
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+<script src="../js/api.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/dashboard.js"></script>
+
+</body>
+</html>
